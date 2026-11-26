@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%A6%3C/text%3E%3C/svg%3E">
+<title>Henderson County birds by month</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f7f5;--surface:#fff;--ink:#17231c;--muted:#5b6b62;--line:#d8e1db;--accent:#1f7a4d;--accent-ink:#fff;--chip:#e5eee8;--hl:#fff6cf;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1714;--surface:#17211c;--ink:#e7f0ea;--muted:#92a59a;--line:#27362d;--accent:#4cc27f;--accent-ink:#08120c;--chip:#1f2c25;--hl:#3b3a17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1714;--surface:#17211c;--ink:#e7f0ea;--muted:#92a59a;--line:#27362d;--accent:#4cc27f;--accent-ink:#08120c;--chip:#1f2c25;--hl:#3b3a17;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:24px;line-height:1.15;margin:6px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.tabs{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);margin-bottom:12px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:10px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}
+@media (max-width:420px){.months{grid-template-columns:repeat(4,1fr)}}
+.months button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 2px;cursor:pointer;line-height:1.2}
+.months button small{display:block;color:var(--muted);font-size:11px}
+.months button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.months button[aria-pressed="true"] small{color:inherit;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+input[type=search],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px}
+.sbox{position:relative;flex:1 1 200px;min-width:0;display:flex}
+.sbox input[type=search]{flex:1;width:100%;min-width:0;padding-right:38px}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#qclear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+#qclear:hover{color:var(--ink);background:var(--chip)}
+#qclear[hidden]{display:none}
+label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
+h2{font-size:19px;margin:14px 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+h2 a{font-size:13px;font-weight:400;color:var(--accent)}
+ul.list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.item{border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item.hl{background:var(--hl)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:3px 10px;width:100%;text-align:left;border:0;background:transparent;color:inherit;font:inherit;padding:10px 14px;cursor:pointer}
+.head .nm{overflow-wrap:anywhere}
+.head .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.meter{grid-column:1/-1;height:5px;background:var(--chip);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.detail{padding:4px 14px 14px;display:none}
+.item.open .detail{display:block}
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:110px;margin:8px 0 4px}
+.chart button{border:0;background:transparent;padding:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:pointer;color:var(--muted);font:11px system-ui}
+.chart button i{display:block;background:var(--accent);border-radius:3px 3px 0 0;min-height:0}
+.chart button b{font-weight:400;text-align:center;padding-top:3px}
+.chart button.on b{color:var(--ink);font-weight:700}
+.chart button.on{background:var(--chip);border-radius:6px}
+.weeks{display:flex;gap:1px;align-items:flex-end;height:34px;margin-top:8px}
+.weeks i{flex:1;background:var(--accent);opacity:.7;border-radius:1px}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:14px}
+.links a{color:var(--accent)}
+.small{font-size:13px;color:var(--muted);margin:6px 0 0}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.note{color:var(--muted);font-size:13px;margin-top:16px}
+.lbtn{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+.lbtn:hover{border-color:var(--accent)}
+.err{color:#a4452c}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Henderson County birds by month</h1>
+<p class="sub" id="sub"></p>
+
+<div class="tabs" role="group" aria-label="View">
+  <button id="tMonth" aria-pressed="true">By month</button>
+  <button id="tSpecies" aria-pressed="false">By species</button>
+</div>
+
+<div id="monthsWrap" class="months"></div>
+
+<div class="row">
+  <button type="button" class="lbtn" id="lifeBtn">Add my life list</button>
+  <input type="file" id="lifeFile" accept=".xlsx,.xls,.csv" hidden>
+  <label class="chk" id="hideWrap" style="display:none"><input type="checkbox" id="hideSeen" checked> Hide species I have seen</label>
+  <button type="button" class="lbtn" id="lifeClear" style="display:none">Remove life list</button>
+</div>
+<p class="small" id="lifeMsg"></p>
+
+<div class="row">
+  <span class="sbox"><input type="search" id="q" placeholder="Search species" aria-label="Search species"><button type="button" id="qclear" aria-label="Clear search" hidden>&times;</button></span>
+  <select id="sort" aria-label="Sort">
+    <option value="order">Checklist order</option>
+    <option value="freq">Most frequent first</option>
+    <option value="az">Name A to Z</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="all"> Include sp., slash and hybrid entries</label>
+</div>
+
+<h2 id="title"></h2>
+<ul class="list" id="list"></ul>
+<p class="note">Bar values (0 to 100) come from the bar heights in your PDF: 100 is the tallest bar in the chart. They show relative frequency, not exact percentages.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+"use strict";
+var RAW=[["Black-bellied Whistling-Duck", "300000001155575577755775777779355355555555530133", "bbwduc"], ["Snow Goose", "310000000030000000000000000000000000000000030033", "snogoo"], ["Ross's Goose", "000003000000000000000000000000000000000000000000", "rosgoo"], ["Greater White-fronted Goose", "000000000000000000000000000000000000003030300000", "gwfgoo"], ["Domestic goose sp. (Domestic type)", "000000003000000000100000000000000000000000003000", "domgoo1"], ["Canada Goose", "99999bdbb9bb99b999b9b9b9999999999bb999bbbb9b9bb9", "cangoo"], ["Cackling/Canada Goose", "000003000000000000003000000000030100000000003000", "y00470"], ["Egyptian Goose", "000000000000000300000000000000000000000000000000", "egygoo"], ["Muscovy Duck", "110005103153133010330555010050000030030510030001", "musduc"], ["Wood Duck", "779999bbbbb9999999bbb9b99b999999bbbbb99b99977777", "wooduc"], ["Blue-winged Teal", "300003005535555553300000000033030555300001053330", "buwtea"], ["Cinnamon Teal", "000000000000000300000000000000000000000000000000", "cintea"], ["Northern Shoveler", "013353303503510000300000000000030000000030535315", "norsho"], ["Gadwall", "535575555553000300300000000000000300003555535557", "gadwal"], ["American Wigeon", "555355355330030000000000000000000000003535535555", "amewig"], ["Mallard", "797779797777779779779777775577555757757755779779", "mallar3"], ["Mottled Duck", "000000000000010001000000000000000000000000000000", "motduc"], ["Mallard/Mottled Duck", "001000100000000000000000000000000000030000000000", "y00632"], ["Northern Pintail", "000000000330000000000000000000000003005030300003", "norpin"], ["Green-winged Teal", "535330155555000000000000000000000005003550035305", "gnwtea"], ["teal sp.", "000000000000000000000000000000000003000000000000", "teal"], ["dabbling duck sp.", "000000000000000000000000000000000000000031000000", "dabduc1"], ["Canvasback", "550555150300000000000000000000000000000000535155", "canvas"], ["Redhead", "555353535100000000000000000000000000003505535555", "redhea"], ["Ring-necked Duck", "555575755555000000000000000000000000000035535575", "rinduc"], ["Greater Scaup", "000003100000000000000000000000000000000000000300", "gresca"], ["Lesser Scaup", "755557770555000000000000000000000000000313557557", "lessca"], ["Greater/Lesser Scaup", "000003300000000000000000000000000000000000000000", "scaup"], ["Bufflehead", "755555773300000000000030005000000000000303375557", "buffle"], ["Common Goldeneye", "500000000000000000000000000000000000000000000001", "comgol"], ["Hooded Merganser", "300300100000000000000000000000000000000000000130", "hoomer"], ["Red-breasted Merganser", "000000000000000000000000000000000000000000000003", "rebmer"], ["Ruddy Duck", "505035533503033000000000000000000000000330535005", "rudduc"], ["duck sp.", "110001300330131000100000000003000000050300030011", "duck1"], ["Northern Bobwhite", "000000000000000030005000000033000000000000000000", "norbob"], ["Wild Turkey", "000000000301033030000000000003000000000000003000", "wiltur"], ["Rock Pigeon", "535153357575335355555575555055333053553555555555", "rocpig"], ["Eurasian Collared-Dove", "755575577955575557575775577575755553555555533555", "eucdov"], ["Inca Dove", "555557577797777797777777777797775975557575555555", "incdov"], ["White-winged Dove", "bbbb799bbbbbbb99bb9b9b999d9b99999999997999999799", "whwdov"], ["Mourning Dove", "9799b999bdddbddfdddddddbbfbbbbbbb9b99999b9999979", "moudov"], ["pigeon/dove sp.", "000033100000000000030000000000000001003001000000", "dove1"], ["Greater Roadrunner", "333051353535055533355355035551530550005330330503", "greroa"], ["Yellow-billed Cuckoo", "000000000000013799b999b99b9997777553500000000000", "yebcuc"], ["Black-billed Cuckoo", "000000000000000003000000000000000000003000000000", "bkbcuc"], ["Yellow-billed/Black-billed Cuckoo", "000000000000000003000000000000000000000000000000", "y00616"], ["Common Nighthawk", "000000000001000337555030000300001000003000000000", "comnig"], ["Chuck-will's-widow", "000000000000353555335353330003000000000000000000", "chwwid"], ["Eastern Whip-poor-will", "000000000000100000000000000000000000000000000000", "easwpw1"], ["Chimney Swift", "0000000000335779b9999997575773357557533300000000", "chiswi"], ["Ruby-throated Hummingbird", "0000010001379bbfddb9999bbffffffhhhhfdb9531000000", "rthhum"], ["Black-chinned Hummingbird", "000000000000010000000030000131355550000000000000", "bkchum"], ["Ruby-throated/Black-chinned Hummingbird", "000000000000000000000030000300500500000000000000", "archil1"], ["Rufous Hummingbird", "000000000000000000000000000000055300000313310001", "rufhum"], ["hummingbird sp.", "000000000000000001000000000000300000000010000100", "hummin"], ["Sora", "000000000000000000000000000000000000000000303000", "sora"], ["Common Gallinule", "300000000000333335103000000030030030000000001003", "comgal1"], ["American Coot", "b979997bdbb9977500100000000030000003555799bb9999", "y00475"], ["Purple Gallinule", "000000000000000000000000000000030000000000000000", "purgal2"], ["Limpkin", "000000000000000000000000000000000000001100000001", "limpki"], ["Sandhill Crane", "000000100000000000000000000000000000000010000000", "sancra"], ["Black-necked Stilt", "000000000000010300000030000000000000000000000000", "bknsti"], ["American Avocet", "000000000000010000100000000000000000030000000000", "ameavo"], ["Black-bellied Plover", "000000000000010000100000000000000000000000000000", "bkbplo"], ["American Golden-Plover", "000000000000101000300000000000000000000000000000", "amgplo"], ["Killdeer", "777775577757555755777755555575575557777797779597", "killde"], ["Semipalmated Plover", "000000000000010000000000000000000000000000000000", "semplo"], ["Piping Plover", "000000000000000000300000000000000000000000000000", "pipplo"], ["plover sp.", "000000000000010000000000000000000000000000000000", "plover2"], ["Upland Sandpiper", "000000000000000310000000000037553300300000000000", "uplsan"], ["Long-billed Dowitcher", "500000003300500010000000000030000000000000030000", "lobdow"], ["American Woodcock", "305300000000000000000000000000000000000013103013", "amewoo"], ["Wilson's Snipe", "053353131503000000000000000000000000000555555555", "wilsni1"], ["Wilson's Phalarope", "000000000000000010000000000000000000000000000000", "wilpha"], ["Spotted Sandpiper", "500150030550055575305000000035353003730100133355", "sposan"], ["Solitary Sandpiper", "000000000033301030000003305555330000000000000000", "solsan"], ["Lesser Yellowlegs", "000000003003310300000000000030000000000300000000", "lesyel"], ["Prairie Willet", "000000000000000000000000000000000000000000000003", "willet3"], ["Greater Yellowlegs", "505500015533510000000000030330030000335530333175", "greyel"], ["Lesser/Greater Yellowlegs", "000000000000000000000000000000300000030300000000", "y00476"], ["Stilt Sandpiper", "000000000000000030000000000000000300000000000000", "stisan"], ["Buff-breasted Sandpiper", "000000000000000000030000000000030000000000000000", "bubsan"], ["Baird's Sandpiper", "000000000000303030000000000000000000000000000000", "baisan"], ["White-rumped Sandpiper", "000000000000000030500000000000000000000000000000", "whrsan"], ["Least Sandpiper", "533300003300300350330000005053350013500310335353", "leasan"], ["Pectoral Sandpiper", "000000000500000030000000000055000000000000000000", "pecsan"], ["Western Sandpiper", "000000000000000050000000000000000003300000030000", "wessan"], ["Semipalmated Sandpiper", "000000000000300030300000000000000003300000000000", "semsan"], ["peep sp.", "000000000000000000300000000000000000000300000000", "calidr"], ["Bonaparte's Gull", "300333030535050000000000000000000000000000003003", "bongul"], ["Laughing Gull", "000000000001000000000000000000000000000000000000", "laugul"], ["Franklin's Gull", "000000000000350130530000000000000000003530500003", "fragul"], ["Laughing/Franklin's Gull", "000000000000010000000000000000000000000000030000", "y00685"], ["Ring-billed Gull", "999977797775155303333000300000010033015577797799", "ribgul"], ["American Herring Gull", "010305300533033000300000000000000000000000013000", "amhgul1"], ["gull sp.", "000003500000000000000000000000000000000000333005", "larus"], ["Caspian Tern", "000000000000303030300000000000000000000000300000", "caster1"], ["Black Tern", "000000000000000003510000000000033000000000000000", "blkter"], ["Forster's Tern", "777755575553553333330000300001000133303553575557", "forter"], ["Forster's/Common Tern", "000000300000000000000000000000000000000000000000", "y00727"], ["large tern sp.", "000000000000010000000000000000000000000000000000", "larter1"], ["tern sp.", "000005000000000010000000000000000000000000000000", "tern1"], ["gull/tern sp.", "000003300000000000000000000000000000000000000000", "y00728"], ["Pied-billed Grebe", "9999999999797775533005000300331553555777999bbb9b", "pibgre"], ["Horned Grebe", "000000000033000000000000000000000000000000000003", "horgre"], ["Eared Grebe", "000000000003000000000000000000000000000000003000", "eargre"], ["Horned/Eared Grebe", "000000000000000030000000000000000000000000000000", "y00229"], ["grebe sp.", "000000300000000000000000000000000000000000000001", "grebe1"], ["Red-throated Loon", "000000000300000000000000000000000000000000000000", "retloo"], ["Pacific Loon", "000000000300000000000000000000000000000000000000", "pacloo"], ["Common Loon", "775775575795577555550000000000000003757577797777", "comloo"], ["loon sp.", "000000000000000000003000000000000000000000000000", "loon"], ["Wood Stork", "000000000000000000000003030553350553000000000000", "woosto"], ["Brown Booby", "000000000000000000000000030000000000000000000000", "brnboo"], ["Anhinga", "030100000000500335100300300535333553005300500333", "anhing"], ["Double-crested Cormorant", "dfdddbdddbbb99977797777777557557999997797999799d", "doccor"], ["Neotropic Cormorant", "777757557757775535535553555355555555755553055555", "neocor"], ["Double-crested/Neotropic Cormorant", "303555555353500003301100000110000305530310555755", "y00833"], ["cormorant/shag sp.", "000305531000000000000030000000000003000030000003", "cormor1"], ["White Ibis", "000000100000013553310000000135310053130000010000", "whiibi"], ["White-faced Ibis", "000000000000300000330003000000030000050300000003", "whfibi"], ["Glossy/White-faced Ibis", "000000000000010000000000000000000000000000000000", "plegad"], ["ibis sp.", "000000000000000000000000000000000003000000000000", "ibis1"], ["Roseate Spoonbill", "000000000000010000000000000050003003000000000000", "rosspo1"], ["Least Bittern", "000000000000000003000000000000000000000000000000", "leabit"], ["Yellow-crowned Night Heron", "000000000000310333030000005000003000000000000000", "ycnher"], ["Black-crowned Night Heron", "000000100000313533550535500355030355300300000000", "bcnher"], ["Little Blue Heron", "000000103005555575557515335555550553000000000000", "libher"], ["Tricolored Heron", "000000000000030033300330300003030003300000000000", "triher"], ["Reddish Egret", "000000000000000030300000000000000000000000000000", "redegr"], ["Snowy Egret", "000000000003553555553555555555355555503330100003", "snoegr"], ["Green Heron", "000000000000333555575755535555553555050000000000", "grnher"], ["Western Cattle-Egret", "000003000000555779777979995997999777150000030000", "categr1"], ["Great Egret", "97779bb999999999999999b9979bbbbbbbbbb999999b9999", "greegr"], ["Great Blue Heron", "bb999bbb9999b9bbbbbbbbbb99bbbdbbbddddbbbbbdbbbbb", "grbher3"], ["heron sp.", "000000100000003300000000000000000000000000000000", "heron1"], ["white egret sp.", "000003500000003000000000000003300300000000000000", "whiegr1"], ["American White Pelican", "797979975555553333351533300330310335555755575579", "amwpel"], ["Brown Pelican", "000000000000000000000000000000010000000000000000", "brnpel"], ["Black Vulture", "ddb9dbbbdbddbbdbbbbb9bbbbd9bbb99bdbbbdddddfddddd", "blkvul"], ["Turkey Vulture", "dbbbb99dfdfddddbbbbbbbbb9999bb9bbb9bbddbddddfddf", "turvul"], ["new world vulture sp.", "000000003000000000000300000000030000003030003000", "vultur1"], ["Osprey", "555535555355555531330100100303505555555535053535", "osprey"], ["White-tailed Kite", "000000000000000000003000000000003000000000000000", "whtkit"], ["Sharp-shinned Hawk", "530033031033503333000000000000030030505503335133", "shshaw"], ["Cooper's Hawk", "555555555355555553333033550555553553555575555555", "coohaw"], ["Sharp-shinned/Cooper's Hawk", "000000000000000001003000035000035000031000000000", "y00612"], ["Accipitrine hawk sp. (former Accipiter sp.)", "000000000000000000000000000000000000000300000000", "accipi"], ["Northern Harrier", "501003030000300300000000000030000033000553305101", "norhar2"], ["Bald Eagle", "757575755575575555555550105000350505555555579577", "baleag"], ["Mississippi Kite", "000000000000530777557557777575777535000000000000", "miskit"], ["Broad-winged Hawk", "000000003005553553550000300033503333350500000000", "brwhaw"], ["Red-shouldered Hawk", "99b9bb9bdbbb99b99b99bbbbbbbbbbddddbddbbbbb99b999", "reshaw"], ["Broad-winged/Red-shouldered Hawk", "000000000000000000000000000000030000000000000000", "y00773"], ["Swainson's Hawk", "000000000003053030000000000000000000001300000000", "swahaw"], ["Red-tailed Hawk", "9997977999997775777557775775757755777977b9999999", "rethaw"], ["Buteo sp.", "000030000300000000000000000000000000000030000000", "buteo"], ["hawk sp.", "310000000000000010000000300000003003030100300003", "hawk"], ["American Barn Owl", "000000000000000000000000330300300000000000010000", "brnowl"], ["Eastern Screech-Owl", "555351155500000330010000535005101310005333033555", "easowl1"], ["Great Horned Owl", "500100353355555503553355555331550175555733313153", "grhowl"], ["Barred Owl", "535575557555555555555555555551355555555575355555", "brdowl"], ["owl sp.", "000003100000000000000000000000000000000000000000", "owl1"], ["Belted Kingfisher", "97755555775775555555557777577977797bb99b97777777", "belkin1"], ["Yellow-bellied Sapsucker", "977777557550003000000000000000000003557799997979", "yebsap"], ["Red-headed Woodpecker", "350355553333557597797795515555513555555331553555", "rehwoo"], ["Red-bellied Woodpecker", "hhffffdhhhfffffffhfhfhfhfhfffffhffhhhhhhffffffff", "rebwoo"], ["Downy Woodpecker", "fffffdbffffdbdfdfffffffffffdddfffffffffffdfddfdf", "dowwoo"], ["Hairy Woodpecker", "555537557557575555555555505303555737557575757577", "haiwoo"], ["Downy/Hairy Woodpecker", "000053000003000000030000000000300003000031000000", "y00322"], ["Pileated Woodpecker", "979797797757577777759775775777799999999999977997", "pilwoo"], ["Northern Flicker", "dddbb99bdb995555555753000000030551579ddffdfbddbb", "norfli"], ["woodpecker sp.", "000300000300010000000300000000003000000000030000", "woodpe1"], ["Crested Caracara", "555555557555555577777777575555555575557775755557", "y00678"], ["American Kestrel", "999797579753533553355000350000003157799999999999", "amekes"], ["Merlin", "000000000000003000000000000000000033300000000003", "merlin"], ["Peregrine Falcon", "000000003000001000000000000003335530000300000000", "perfal"], ["falcon sp.", "000000000000000000000000000000000003000000000000", "falcon"], ["Olive-sided Flycatcher", "000000000000030033333000000000350300000000000000", "olsfly"], ["Eastern Wood-Pewee", "000000000000003577777575550375555553510000000000", "eawpew"], ["Yellow-bellied Flycatcher", "000000000000000033030000000000353350000000000000", "yebfly"], ["Acadian Flycatcher", "000000000000300555757555535551550030000000000000", "acafly"], ["Alder Flycatcher", "000000000000000035300000000055555555553000000000", "aldfly"], ["Willow Flycatcher", "000000000000000000000000000003000000000000000000", "wilfly"], ["Alder/Willow Flycatcher (Traill's Flycatcher)", "000000000000000000000000000000000030000000000000", "y00324"], ["Least Flycatcher", "000000000000300377530000005555557753133300300000", "leafly"], ["Empidonax sp.", "000000000000000003030000000000000000000000000000", "empido"], ["Eastern Phoebe", "dbbbb99fdfdbb9bbbbbbb9b97999777999dddfffffffdddd", "easpho"], ["Great Crested Flycatcher", "000000000000359ddddddbbb999997997775000000000000", "grcfly"], ["Western Kingbird", "000000000030310553515551050005333000000000000000", "weskin"], ["Eastern Kingbird", "00000000000059b99bb99bbb9999bb997555000000000000", "easkin"], ["Scissor-tailed Flycatcher", "0000000005579b99bbbbdbb9bb9999b999bdbb9975503000", "sctfly"], ["new world flycatcher sp.", "000000000000010030000000000003030003000000000003", "flycat1"], ["White-eyed Vireo", "3330031579dddddfdfddddffdfdddbdfffdb977553335000", "whevir"], ["Bell's Vireo", "000000000000000100000000000000000000000000000000", "belvir"], ["Yellow-throated Vireo", "000000000577777777977799775557777973300000000000", "yetvir"], ["Blue-headed Vireo", "550500035305550575000000000000000030055555555353", "buhvir"], ["Philadelphia Vireo", "000000000000000030000000000000000000000000000000", "phivir"], ["Eastern Warbling Vireo", "000000000000000555335000300000003010000000000000", "eawvir1"], ["Red-eyed Vireo", "0000000000055999bbb9b999797975997775000000000000", "reevir1"], ["Loggerhead Shrike", "511313331303010000355000155550355555030035501557", "logshr"], ["Blue Jay", "hhhhhffhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhfhfffff", "blujay"], ["American Crow", "ffffhffhfhffffffffffffffdfffffffhffhhhhhhhhfhhff", "amecro"], ["Fish Crow", "000000000000003033000000000000000000000000000000", "fiscro"], ["Carolina Chickadee", "hhhhhffhhhhhfhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh", "carchi"], ["Tufted Titmouse", "hhhhhffhhhhhhhhhhhhhhhhhfhhhhhhhhhhhhfhhhhhhfhff", "tuftit"], ["Tufted/Black-crested Titmouse", "000005500000030000000000000000000050000000003000", "y00327"], ["Bank Swallow", "000000000000303010030030000000000033350000000000", "banswa"], ["Tree Swallow", "000000300033513303035550000031303003003003300000", "treswa"], ["Purple Martin", "000000355779999999999999777770533005000000000000", "purmar"], ["Northern Rough-winged Swallow", "000000003555557533533313000300303335503000000000", "nrwswa"], ["Barn Swallow", "030303055799bdbbbbbbbbb9999999753357755550000000", "barswa"], ["Cliff Swallow", "0000000035557979b9b99999797575553555550000000000", "cliswa"], ["Cave Swallow", "003030003500503033305031015353003103003030000000", "cavswa"], ["Cliff/Cave Swallow", "000000100300300030330000000300000303000000000000", "y00604"], ["swallow sp.", "000000000000003000350003000030000303050000000000", "swallo"], ["Ruby-crowned Kinglet", "fffffb9bbddd99755000000000000000005579bbffffffff", "ruckin"], ["Golden-crowned Kinglet", "99979757975530000000000000000000000000799bbbbb99", "gockin"], ["Ruby-crowned/Golden-crowned Kinglet", "303000000000000000000000000000000000000000000000", "y00425"], ["White-breasted Nuthatch", "dbbbb9bb99b9999bbbbbbbbb9bbbbbbbbdbbdbbbbbbbbbdb", "whbnut"], ["Brown-headed Nuthatch", "500505303301030033335300105303351050300000350533", "bnhnut"], ["Red-breasted Nuthatch", "555553315555555000000000000000000055575755555555", "rebnut"], ["Brown Creeper", "555575555555000000000000000000000000003579977977", "brncre"], ["Blue-gray Gnatcatcher", "0000000015999bbbb9999999777799bddfdb755300553300", "buggna"], ["Northern House Wren", "575555555557757555350000000000005555557999999777", "houwre"], ["Winter Wren", "755555355570000000000000000000000000035577777777", "winwre3"], ["Sedge Wren", "000333003300003030000000000000000000333300003000", "sedwre1"], ["Western/Eastern Marsh Wren", "330355155555557550000000000000000000005555535513", "marwre"], ["Sedge/Western/Eastern Marsh Wren", "000000000000000000000000000000000000000300000000", "y00328"], ["Carolina Wren", "hhhfhffhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhfhff", "carwre"], ["Bewick's Wren", "300003130300030000003557779779755555300003333053", "bewwre"], ["wren sp.", "003000000000000000000000000000000000000000000000", "wren1"], ["European Starling", "99999779999999999b999995575797979779979999977799", "eursta"], ["Gray Catbird", "003030000300315997555573577557799797979775550300", "grycat"], ["Brown Thrasher", "79997979bbbb9bb99999b9b999999999999dffdbb9979977", "brnthr"], ["Northern Mockingbird", "dddbdb9dfffffffffffffhhffffffdddbdfffffffdfdbdbd", "normoc"], ["Eastern Bluebird", "dd9dddbdddbdbbdbbbddbbdb9dbbbbbbb9dbdddffffddddd", "easblu"], ["Gray-cheeked Thrush", "000000000000300330000000000000000000000000000000", "gycthr"], ["Swainson's Thrush", "000000000000005775530000000000003130330000000000", "swathr"], ["Hermit Thrush", "97777557777753553000000000000000000055579b999997", "herthr"], ["Wood Thrush", "000000000000001355033001110030553300000000000300", "woothr"], ["American Robin", "bbb9dd9dfdddbddddfddddddbbbbb9b999999999bbb99bbb", "amerob"], ["thrush sp.", "000000000000000030000000000000000000000000000000", "thrush1"], ["Cedar Waxwing", "bbb9b99bbdbd9bbbdb755000000000003300305579999bbb", "cedwax"], ["House Sparrow", "b99b99b99b999bbbbbbbbbdbb9b9b999b999999bbb9b9b99", "houspa"], ["American Pipit", "557575575555500301000000000030000000003355757777", "amepip"], ["Sprague's Pipit", "000000100000000000000000000000000000000000000000", "sprpip"], ["House Finch", "dddddd9bbbbddfdfffffffffffdddddfdddddddbddddbdbb", "houfin"], ["Purple Finch", "799979775303000000000000000000000000000000035557", "purfin"], ["House/Purple Finch", "000005300000000000000000000000000000000000003000", "y00338"], ["Pine Siskin", "599979579775553333300000000000000000053535355555", "pinsis"], ["American Goldfinch", "fffffdbbb997755555550000000000555005535559999b9b", "amegfi"], ["Spinus sp.", "000003000000030000000000000000000000000000000000", "spinus1"], ["Lapland Longspur", "000000000000000000000000000000000000000000003000", "laplon"], ["Grasshopper Sparrow", "000000000300000000003000000000000000000000000000", "graspa"], ["Chipping Sparrow", "ddddddddfdbbb9755531050000033003000333579bbbbbbb", "chispa"], ["Clay-colored Sparrow", "000000000000000000000000000000000000000030000000", "clcspa"], ["Field Sparrow", "799799799997553303330000000300000000000555777977", "fiespa"], ["Lark Sparrow", "530003000555557777777777775575557777335533503555", "larspa"], ["Fox Sparrow", "557775553500000000000000000000000000000003555755", "foxspa"], ["Dark-eyed Junco", "ffffffdffdb953000000000000000000000000557bbdddff", "daejun"], ["White-crowned Sparrow", "577575555555155550000000000000000000033555555355", "whcspa"], ["Harris's Sparrow", "500303135300300000000000000000000000000000335555", "harspa"], ["White-throated Sparrow", "hhhffdbfhfffffd973000000000000000303559dfffffhff", "whtspa"], ["White-crowned/White-throated Sparrow", "000003100001000000000000000000000000000000003000", "y00332"], ["Vesper Sparrow", "755555375555000000000000000000000000005375755777", "vesspa"], ["LeConte's Sparrow", "000000100000000000000000000000000000000030000003", "lecspa"], ["Savannah Sparrow", "797797779977577550000000000000000001033579979979", "savspa"], ["Song Sparrow", "bdbbd99bdb9575503000000000000000000003579bb9bbb9", "sonspa"], ["Lincoln's Sparrow", "557555553779799553500000000000000000357755555575", "linspa"], ["Swamp Sparrow", "777595579777555030000000000000000000057779979977", "swaspa"], ["Spotted Towhee", "303000030003300030000000000000000000000350335505", "spotow"], ["Eastern Towhee", "755575577557555533000000000000000000050355757777", "eastow"], ["Spotted/Eastern Towhee (Rufous-sided Towhee)", "000000000000000000000000000000000000000300000000", "y00226"], ["new world sparrow sp.", "000053053303000000000000000000000000303000000000", "sparro1"], ["Yellow-breasted Chat", "000000000000035555557550000300353353000000000000", "yebcha"], ["Yellow-headed Blackbird", "000000000000000000000000000000000000000000000030", "yehbla"], ["Western Meadowlark", "300030030503010000000000000000000000000005300003", "wesmea"], ["Eastern Meadowlark", "775575557555515555755575557775035555035797777777", "easmea"], ["Western/Eastern Meadowlark", "000003100000000000000000005030000000000000331035", "meadow"], ["Orchard Oriole", "000000000000355797577575555355550550000000000000", "orcori"], ["Baltimore Oriole", "000000000000005799557555375755579995555300000000", "balori"], ["Red-winged Blackbird", "ddfffffffffdddb999999999799777777799977999bbdbbb", "rewbla"], ["Brown-headed Cowbird", "5557999b999dbbbbdbdddbdd997575555555555577555555", "bnhcow"], ["Bronzed/Brown-headed Cowbird", "000000100000000000000000000000000000000000000000", "y00337"], ["Rusty Blackbird", "300000050000000000000000000000000000000000000100", "rusbla"], ["Brewer's Blackbird", "000300101300010000000000000000000000000000000300", "brebla"], ["Common Grackle", "797777799777777799797975555555577575557557757577", "comgra"], ["Great-tailed Grackle", "535355577575775777977777595575575775755775533555", "grtgra"], ["grackle sp.", "000000000030030000000000000000000000000000000000", "grackl"], ["blackbird sp.", "000033300000000000330000300000000000000000000003", "blackb"], ["Ovenbird", "000000000000000035300000000000000000000000000000", "ovenbi1"], ["Louisiana Waterthrush", "000000000000000333003000000000000000000000000000", "louwat"], ["Northern Waterthrush", "000000000000000030000000000000033000000000000000", "norwat"], ["Golden-winged Warbler", "000000000000000353000000000000000000000000000000", "gowwar"], ["Black-and-white Warbler", "000000005577777777550530330350030553303000000000", "bawwar"], ["Prothonotary Warbler", "000000000000030535130150001000000000000000000000", "prowar"], ["Swainson's Warbler", "000000000000300300310000000000000000000000000000", "swawar"], ["Tennessee Warbler", "000000000000003555330000000000000000300510000000", "tenwar"], ["Orange-crowned Warbler", "9bdbb97b9995503133000000000000000003555799999999", "orcwar"], ["Nashville Warbler", "000000000005557755000000000000055357555500000000", "naswar"], ["Mourning Warbler", "000000000000000055500000000000033505000000000000", "mouwar"], ["Kentucky Warbler", "000000000000003335530000000000030000000000000000", "kenwar"], ["Common Yellowthroat", "550355333533555577577555555555555557575557353555", "comyel"], ["Hooded Warbler", "000000000000000330300000000300000000000000000000", "hoowar"], ["American Redstart", "000000000000003557330000000000003000050000000000", "amered"], ["Northern Parula", "000000000035755553305500010003000003530303000000", "norpar"], ["Magnolia Warbler", "000000000000000575530000000000000300000000000000", "magwar"], ["Bay-breasted Warbler", "000000000000000555300000000000000000000000000000", "babwar"], ["Blackburnian Warbler", "000000000000000355510000000000003000000000000000", "bkbwar"], ["Northern Yellow Warbler", "000000000000033579530000000053555555000000000000", "yelwar1"], ["Chestnut-sided Warbler", "000000000000000555300000000000000003000000000000", "chswar"], ["Bay-breasted/Blackpoll Warbler", "000000000000000000300000000000000000000000000000", "y00627"], ["Pine Warbler", "fffffdbfdddb999b9999999955557779999b99797b9b9bbb", "pinwar"], ["Yellow-rumped Warbler", "fdddfb9bffdbbb9730000000000000000000359ddfffdfdf", "yerwar"], ["Yellow-throated Warbler", "000000000355575555355555300003350000000030000000", "yetwar"], ["Prairie Warbler", "000000000000000030000000000000000000000000000000", "prawar"], ["Black-throated Gray Warbler", "001000000000000000000000000000000000000000000000", "btywar"], ["Black-throated Green Warbler", "000000000003505555300000000000010000550015000000", "btnwar"], ["Canada Warbler", "000000000000000003300000000000003000000000000000", "canwar"], ["Wilson's Warbler", "000000000000300055500000000000050555353030000000", "wlswar"], ["new world warbler sp.", "000000000000000330003000000000000300000000000000", "warble"], ["Summer Tanager", "00000000005059bddd9bb9bb9b9b999999b9555500300000", "sumtan"], ["Scarlet Tanager", "000000000000305550000000000000000000000000000000", "scatan"], ["Summer/Scarlet Tanager", "000000000000003000000000000000000000000000000000", "y00925"], ["Western Tanager", "000000000000000010000000000000000000000000000000", "westan"], ["Northern Cardinal", "hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh", "norcar"], ["Rose-breasted Grosbeak", "000000000000015997330000000000000000300000000000", "robgro"], ["Black-headed Grosbeak", "000000000000050000000000000000000000000000000000", "bkhgro"], ["Blue Grosbeak", "000000000000053777577779575575555350000000000000", "blugrb1"], ["Indigo Bunting", "000000000000159dbb9999bb9b9999797797777500000000", "indbun"], ["Painted Bunting", "000000000000057bbbbbbbbb9b9997777550000000000000", "paibun"], ["Dickcissel", "000000000000300575553355105353555555333000000000", "dickci"], ["passerine sp.", "000000100000000030000000000000000000030000000000", "passer1"], ["bird sp.", "000303500000000000000000005000000000030000000000", "bird1"]];
+var MAXH=17;
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var FULL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var $=function(id){return document.getElementById(id)};
+var rows=RAW.map(function(r,i){
+  var w=r[1].split("").map(function(c){return parseInt(c,36);});
+  var m=[];for(var k=0;k<12;k++){m.push((w[4*k]+w[4*k+1]+w[4*k+2]+w[4*k+3])/4/MAXH*100);}
+  var name=r[0];
+  return {i:i,name:name,code:r[2],w:w,m:m,taxon:/\bsp\.|\//.test(name)||/\(hybrid\)/i.test(name)||/ x /.test(name)};
+});
+var view="month",month=0,openName=null,flash=null;
+
+function vis(){
+  var q=$("q").value.trim().toLowerCase(),all=$("all").checked;
+  return rows.filter(function(r){return (all||!r.taxon)&&!lifeHidden(r)&&(!q||r.name.toLowerCase().indexOf(q)>=0);});
+}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+function buildMonths(){
+  var base=rows.filter(function(r){return ($("all").checked||!r.taxon)&&!lifeHidden(r);});
+  var h="";
+  MONTHS.forEach(function(m,k){
+    var n=base.filter(function(r){return r.m[k]>0;}).length;
+    h+="<button data-m='"+k+"' aria-pressed='"+(view==="month"&&k===month)+"' aria-label='"+FULL[k]+", "+n+" species'>"+m+"<small>"+n+"</small></button>";
+  });
+  $("monthsWrap").innerHTML=h;
+  $("monthsWrap").style.display=view==="month"?"":"none";
+}
+
+function mapUrl(r,a,b){return "https://ebird.org/map/"+r.code+"?bmo="+a+"&emo="+b+"&byr=2021&eyr=2026&env.minX=-96.14&env.minY=31.98&env.maxX=-95.54&env.maxY=32.47&gp=true";}
+function mapLinks(r){
+  var h="<a href='"+mapUrl(r,1,12)+"' target='_blank' rel='noopener'>Henderson County map, all year</a>";
+  if(view==="month")h+="<a href='"+mapUrl(r,month+1,month+1)+"' target='_blank' rel='noopener'>Henderson County map, "+FULL[month]+"</a>";
+  return h;
+}
+function detail(r){
+  var h="<div class='weeks' title='Week by week'>";
+  r.w.forEach(function(v){h+="<i style='height:"+Math.max(v?2:0,v/MAXH*34)+"px;"+(v?"":"opacity:.12")+"'></i>";});
+  h+="</div>";
+  var present=r.m.map(function(v,k){return v>0?MONTHS[k]:null;}).filter(Boolean);
+  h+="<p class='links'><a href='https://ebird.org/species/"+r.code+"' target='_blank' rel='noopener'>eBird species page</a>"+mapLinks(r)+"</p>";
+  h+="<p class='small'>Seen: "+(present.length?present.join(", "):"not recorded")+".</p>";
+  return h;
+}
+
+function render(){
+  buildMonths();
+  $("tMonth").setAttribute("aria-pressed",view==="month");
+  $("tSpecies").setAttribute("aria-pressed",view==="species");
+  var list=vis(),sort=$("sort").value;
+  if(view==="month"){
+    list=list.filter(function(r){return r.m[month]>0;});
+    if(sort==="az")list.sort(function(a,b){return a.name.localeCompare(b.name);});
+    else if(sort==="order")list.sort(function(a,b){return a.i-b.i;});
+    else list.sort(function(a,b){return b.m[month]-a.m[month]||a.name.localeCompare(b.name);});
+    $("title").innerHTML=FULL[month]+": "+list.length+" species <a href='https://ebird.org/barchart?byr=2021&eyr=2026&bmo="+(month+1)+"&emo="+(month+1)+"&r=US-TX-213' target='_blank' rel='noopener'>Open this month on eBird</a>";
+  }else{
+    if(sort==="freq")list.sort(function(a,b){return Math.max.apply(null,b.m)-Math.max.apply(null,a.m)||a.name.localeCompare(b.name);});
+    else if(sort==="az")list.sort(function(a,b){return a.name.localeCompare(b.name);});
+    $("title").textContent="All species: "+list.length;
+  }
+  var h="";
+  list.forEach(function(r){
+    var v=view==="month"?r.m[month]:Math.max.apply(null,r.m);
+    var open=openName===r.name;
+    h+="<li class='item"+(open?" open":"")+(flash===r.name?" hl":"")+"' data-n='"+esc(r.name)+"'>"+
+      "<button class='head' aria-expanded='"+open+"'><span class='nm'>"+esc(r.name)+"</span><span class='v'>"+Math.round(v)+"</span><span class='meter'><i style='width:"+Math.max(2,v)+"%'></i></span></button>"+
+      "<div class='detail'>"+(open?detail(r):"")+"</div></li>";
+  });
+  $("list").innerHTML=h||"<li class='empty'>Nothing to show.</li>";
+  if(flash){var el=$("list").querySelector(".hl");if(el)el.scrollIntoView({block:"center"});flash=null;}
+}
+function byName(n){return rows.filter(function(r){return r.name===n;})[0];}
+
+$("monthsWrap").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  month=+b.dataset.m;view="month";render();
+});
+$("list").addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");
+  var li=e.target.closest(".item");if(!li)return;
+  var n=li.dataset.n;
+  if(go){month=+go.dataset.go;view="month";openName=n;flash=n;render();window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(e.target.closest(".head")){openName=openName===n?null:n;render();}
+});
+$("tMonth").addEventListener("click",function(){view="month";render();});
+$("tSpecies").addEventListener("click",function(){view="species";if($("sort").value==="freq")$("sort").value="order";render();});
+["q","all","sort"].forEach(function(id){$(id).addEventListener("input",render);});
+function qSync(){$("qclear").hidden=!$("q").value;}
+$("q").addEventListener("input",qSync);
+$("qclear").addEventListener("click",function(){$("q").value="";qSync();render();$("q").focus();});
+
+$("sub").textContent=rows.filter(function(r){return !r.taxon;}).length+" species and "+rows.filter(function(r){return r.taxon;}).length+" other entries, Jan to Dec, 2021 to 2026. Tap a month for its species, tap a species to see its year.";
+/* life list */
+var LKEY="henderson-life-list-v1",life={},lifeCount=0,hideSeen=true,DBREF=null;
+function lifeHidden(r){return hideSeen&&lifeCount>0&&life[r.name]===1;}
+function normName(s){return String(s).replace(/[\u2019\u2018]/g,"'").replace(/\s+/g," ").trim();}
+function setLife(names,save){
+  life={};lifeCount=0;
+  names.forEach(function(n){n=normName(n);if(n&&life[n]!==1){life[n]=1;lifeCount++;}});
+  var matched=rows.filter(function(r){return life[r.name]===1&&!r.taxon;}).length;
+  var has=lifeCount>0;
+  $("hideWrap").style.display=has?"":"none";
+  $("lifeClear").style.display=has?"":"none";
+  $("lifeBtn").textContent=has?"Replace life list":"Add my life list";
+  var m=$("lifeMsg");m.className="small";
+  m.textContent=has?(lifeCount+" species on your life list, "+matched+" of them are in this chart."):"";
+  if(save){try{if(has)localStorage.setItem(LKEY,JSON.stringify(names));else localStorage.removeItem(LKEY);}catch(e){}}
+  if(save&&DBREF){try{DBREF.set({names:has?Object.keys(life):[]}).catch(function(){});}catch(e){}}
+  buildMonths();render();
+}
+function lifeError(t){var m=$("lifeMsg");m.className="small err";m.textContent=t;}
+function readLife(file){
+  if(!window.XLSX){lifeError("The spreadsheet reader could not load. Check your connection and reload the page.");return;}
+  file.arrayBuffer().then(function(buf){
+    var wb=XLSX.read(buf,{type:"array"});
+    var ws=wb.Sheets[wb.SheetNames[0]];
+    var data=XLSX.utils.sheet_to_json(ws,{defval:""});
+    if(!data.length){lifeError("That file has no rows.");return;}
+    var keys=Object.keys(data[0]),nameKey=null,catKey=null;
+    keys.forEach(function(k){var l=k.trim().toLowerCase();if(l==="common name")nameKey=k;if(l==="category")catKey=k;});
+    if(!nameKey){lifeError("Could not find a Common Name column. Use the life list export from eBird.");return;}
+    var names=data.filter(function(r){return !catKey||String(r[catKey]).trim().toLowerCase()==="species";}).map(function(r){return r[nameKey];});
+    if(!names.length){lifeError("No species rows found in that file.");return;}
+    setLife(names,true);
+  }).catch(function(e){lifeError("Could not read that file: "+(e&&e.message?e.message:e));});
+}
+$("lifeBtn").addEventListener("click",function(){$("lifeFile").click();});
+$("lifeFile").addEventListener("change",function(e){if(e.target.files[0])readLife(e.target.files[0]);e.target.value="";});
+$("hideSeen").addEventListener("change",function(){hideSeen=$("hideSeen").checked;buildMonths();render();});
+$("lifeClear").addEventListener("click",function(){setLife([],true);});
+try{var saved=localStorage.getItem(LKEY);if(saved){var arr=JSON.parse(saved);if(arr&&arr.length)setLife(arr,false);}}catch(e){}
+/* signed-in storage: the life list follows you across devices */
+(async function(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    var u=await window.claude.use("user"),db=await window.claude.use("db");
+    if(!u||!db)return;
+    var id=await u.id();if(!id)return;
+    var ref=db.doc("data/users/"+id+"/lifelist");
+    var snap=await ref.get();
+    DBREF=ref;
+    if(snap.exists){
+      var d=snap.data();
+      if(d&&d.names&&d.names.length)setLife(d.names,false);
+    }else if(lifeCount>0){
+      ref.set({names:Object.keys(life)}).catch(function(){});
+    }
+  }catch(e){}
+})();
+render();
+})();
+</script>
+</body>
+</html>
